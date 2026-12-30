@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>葡萄酒精選</title>
+<style>
+/* VOICE 安靜、沉穩，像精品酒款的品牌廣告
+   IDEA 深色酒窖＋暖紅光暈（參考品牌主視覺），黃銅細線
+   PICTURE 酒瓶剪影（之後換實拍照），依紅、白、冰酒上色
+   COLOUR 淺象牙底＋淡玫瑰金光暈＋深酒紅字＋黃銅點綴；警語列維持深灰褐底、象牙白字、寬字距（與淺色版面對比清楚）
+   TYPE 中文思源宋體、英文與數字 EB Garamond（標題、酒名、內文都用襯線）；日文思源日文宋體；警語用思源黑體粗體；字型檔都在本資料夾 */
+@font-face{font-family:"WSerifTC";src:url(fonts/NotoSerifTC-sub.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"WSansTC";src:url(fonts/NotoSansTC-sub.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"WSerifJP";src:url(fonts/NotoSerifJP-sub.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"WSansJP";src:url(fonts/NotoSansJP-sub.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"WGaramond";src:url(fonts/EBGaramond-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"WGaramond";src:url(fonts/EBGaramond-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"WGaramond";src:url(fonts/EBGaramond-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"WGaramond";src:url(fonts/EBGaramond-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"WGaramond";src:url(fonts/EBGaramond-500-italic.woff2) format("woff2");font-weight:500 700;font-style:italic;font-display:swap}
+:root{color-scheme:light;--bg:#f8f3ec;--panel:#fffcf7;--panel2:#f2eadf;--line:rgba(110,38,44,.12);--line2:rgba(110,38,44,.26);--ink:#2b1b1d;--mut:#85736a;--brass:#9c7740;--wine:#6e1f2d;
+  --latin:"WGaramond","EB Garamond",Georgia,serif;--caps:var(--latin);
+  --head:"WSerifTC","Noto Serif TC",serif;--body:"WGaramond","WSerifTC","Noto Serif TC",serif;--ui:var(--body);--bodyW:400;--bodyS:18px;--warnH:max(10vh,84px)}
+:root[lang=en]{--head:var(--latin);--body:var(--latin);--ui:var(--latin);--bodyW:400;--bodyS:20px}
+:root[lang=ja]{--head:"WSerifJP","Noto Serif JP",serif;--body:"WGaramond","WSerifJP","Noto Serif JP",serif;--ui:var(--body)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:var(--bodyW) var(--bodyS)/1.7 var(--body);letter-spacing:.04em;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:var(--warnH)}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dlg h2{font-variant-numeric:lining-nums}
+body{font-variant-numeric:lining-nums}
+.src{margin:18px 0 0;font-family:var(--ui);font-size:13px;color:var(--mut);letter-spacing:.04em;line-height:1.6}
+:root[lang=en] .src{font-size:15px}
+body.adm .warn{display:none}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:40px max(5vw,20px) 30px;border-bottom:1px solid var(--line);
+  background:radial-gradient(70% 150% at 80% 0%,rgba(196,128,108,.30) 0%,rgba(222,182,150,.18) 40%,rgba(248,243,236,0) 75%),radial-gradient(45% 100% at 10% 100%,rgba(206,170,120,.16),rgba(248,243,236,0) 70%)}
+.bm{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.kick{display:block;font-family:var(--latin);font-weight:500;font-size:15px;letter-spacing:.3em;color:var(--brass);margin-bottom:14px}
+.bm h1{margin:0;color:var(--wine);font-family:var(--head);font-weight:600;font-size:clamp(36px,5.6vw,54px);line-height:1.05;letter-spacing:.3em}
+:root[lang=en] .bm h1{letter-spacing:.02em;font-weight:500}
+:root[lang=ja] .bm h1{letter-spacing:.04em;font-size:clamp(32px,4.8vw,48px)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.lang{display:flex;border:1px solid var(--line2)}
+.lang button{min-height:44px;min-width:60px;padding:0 14px;border:0;background:none;color:var(--mut);font-size:15px;letter-spacing:.08em}
+.lang button+button{border-left:1px solid var(--line2)}
+.lang button.on{background:var(--wine);color:#fbf4ea}
+.lang [data-lang=zh]{font-family:"WSerifTC",serif}.lang [data-lang=en]{font-family:var(--latin);font-weight:500}.lang [data-lang=ja]{font-family:"WSerifJP",serif}
+.cnt{text-align:right;color:var(--mut);font-size:14px;white-space:nowrap;font-family:var(--ui)}
+.cnt b{display:block;font-family:var(--latin);font-weight:500;font-size:46px;line-height:1;color:var(--ink);letter-spacing:0}
+</style>
+<header class="hero">
+  <div class="bm" id="brandmark"><span class="kick">WINE SELECTION</span><h1 data-t="title">葡萄酒精選</h1></div>
+  <div class="side"><div class="lang" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button></div>
+  <div class="cnt"><b id="count">0</b><span data-t="unit">款酒</span></div></div>
+</header>
+
+<style>
+.filters{padding:22px max(5vw,20px) 8px;border-bottom:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
+.flabel{font-family:var(--head);font-size:16px;color:var(--mut);padding-top:12px;letter-spacing:.16em;white-space:nowrap}
+:root[lang=ja] .flabel{letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 18px;border:1px solid var(--line2);border-radius:0;background:transparent;font-family:var(--ui);font-weight:400;font-size:17px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:10px;transition:background .2s,border-color .2s}
+.chip i{font-style:normal;font-family:var(--latin);font-size:17px;color:var(--mut)}
+.chip.on{border-color:var(--wine);background:var(--wine);color:#fbf4ea;font-weight:400}
+.chip.on i{color:#e6c9a0}
+.chip:disabled{opacity:.28;cursor:default}
+.fact{display:flex;justify-content:flex-end;min-height:56px;align-items:center}
+.ghost{min-height:48px;padding:0 22px;border:1px solid var(--line2);border-radius:0;background:none;font-family:var(--ui);font-size:15px;letter-spacing:.12em;color:var(--mut)}
+.ghost:not(:disabled){color:var(--wine);border-color:var(--wine)}
+.ghost:disabled{opacity:.35}
+@media(max-width:600px){.frow{grid-template-columns:1fr;gap:6px}.flabel{padding-top:0}}
+</style>
+<section class="filters" id="filters">
+  <div class="frow" data-row="country"><div class="flabel" data-t="country">國家</div><div class="chips" data-group="country"></div></div>
+  <div class="frow" data-row="type"><div class="flabel" data-t="type">類型</div><div class="chips" data-group="type"></div></div>
+  <div class="frow" data-row="grape"><div class="flabel" data-t="grape">葡萄品種</div><div class="chips" data-group="grape"></div></div>
+  <div class="fact"><button class="ghost" id="resetBtn" data-t="reset">清除篩選</button></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:1px;background:var(--line);margin:30px max(5vw,20px) 44px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.6),0 12px 30px rgba(90,50,40,.06)}
+.card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;text-align:left;background:var(--panel);border:0;padding:24px 22px 24px 16px;min-height:190px;transition:background .2s}
+.card:active{background:var(--panel2)}
+.btl{display:flex;align-items:center;justify-content:center}
+.btl svg{width:40px;height:140px}
+.btl img{height:168px;width:auto;max-width:78px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(60,30,25,.16))}
+.info>span{display:block}
+.prod{font-family:var(--latin);font-style:italic;font-size:19px;color:var(--brass);line-height:1.2}
+.nm{font-family:var(--latin);font-weight:500;font-size:26px;line-height:1.15;margin:4px 0 10px;letter-spacing:.005em}
+.meta{font-size:15px;color:var(--mut);line-height:1.65;font-family:var(--ui);font-weight:400}
+.meta .v{font-family:var(--latin);font-weight:500;font-size:17px;color:var(--ink);margin-right:8px}
+.pr{font-family:var(--latin);font-weight:500;font-size:23px;margin-top:12px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.pr small{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.b{font-family:var(--ui);font-size:13px;line-height:1;padding:6px 10px;letter-spacing:.1em}
+.b.rec{border:1px solid var(--brass);color:var(--brass)}
+.b.pro{background:var(--wine);color:#fbf4ea;font-weight:500}
+.empty{text-align:center;padding:60px 20px;color:var(--mut);font-family:var(--head)}
+.fab{position:fixed;right:24px;bottom:calc(var(--warnH) + 20px);min-height:52px;padding:0 22px;border-radius:0;font-family:var(--ui);letter-spacing:.1em;border:1px solid var(--brass);background:rgba(255,252,247,.95);color:var(--wine);box-shadow:0 6px 18px rgba(60,30,30,.12);font-size:16px;z-index:5}
+</style>
+<main class="grid" id="grid"></main>
+<div class="empty" id="empty" hidden><p data-t="empty">目前沒有符合條件的酒款</p><button class="ghost" id="emptyReset" data-t="reset">清除篩選</button></div>
+<button class="fab" id="fab" hidden data-t="fab">▲ 回到篩選</button>
+
+<style>
+.ov{position:fixed;left:0;right:0;top:0;bottom:var(--warnH);background:rgba(43,27,29,.45);display:flex;align-items:center;justify-content:center;padding:28px;z-index:20}
+.dlg{background:var(--panel);border:1px solid var(--line2);box-shadow:0 24px 60px rgba(60,30,30,.18);width:min(860px,100%);max-height:100%;overflow:auto;position:relative;padding:92px 44px 40px}
+.dtop{position:absolute;top:16px;right:16px;display:flex;gap:12px}
+.dtop .lang button{min-height:48px}
+.x{min-height:48px;padding:0 18px;border:1px solid var(--line2);background:none;color:var(--mut);font-family:var(--ui);font-size:15px;letter-spacing:.1em}
+.dg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px;align-items:start}
+.dg .btl{padding-top:10px}
+.dg .btl svg{width:84px;height:300px}
+.dg .btl img{height:min(460px,56vh);max-width:150px;filter:drop-shadow(0 12px 16px rgba(60,30,25,.18))}
+.dg .btl{display:flex;justify-content:center}
+.btl img.wide{height:auto;max-width:78px;max-height:168px}
+.dg:has(img.wide){grid-template-columns:300px minmax(0,1fr)}
+.dg .btl img.wide{height:auto;max-width:300px;max-height:min(460px,56vh)}
+.dg .prod{font-size:22px}
+.dg h2{margin:6px 0 4px 0;font-family:var(--latin);font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.08}
+.dg .vin{font-family:var(--latin);font-size:24px;color:var(--mut)}
+.spec{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin:24px 0 0;border-top:1px solid var(--line)}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.spec dt{color:var(--mut);font-family:var(--head);font-size:15px;letter-spacing:.16em}
+.spec dd{font-family:var(--ui);font-weight:400;font-size:18px}
+.desc{font-family:var(--body);font-weight:var(--bodyW);font-size:calc(var(--bodyS) + 1px);line-height:2;margin-top:24px;letter-spacing:.06em}
+.promo{border-left:2px solid var(--brass);padding:10px 16px;margin-top:22px;background:rgba(156,119,64,.08)}
+.promo b{color:var(--brass);font-weight:600;margin-right:10px}
+@media(max-width:600px){.dlg{padding:56px 22px 26px}.dg{grid-template-columns:1fr}.dg .btl svg{height:180px}.dg .btl img{height:260px}}
+</style>
+<div class="ov" id="detail" hidden><div class="dlg" role="dialog" aria-modal="true"><div class="dtop"><div class="lang" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button></div><button class="x" data-close>✕ <span data-t="close">關閉</span></button></div><div id="dBody"></div></div></div>
+
+<style>
+.warn{position:fixed;left:0;right:0;bottom:0;height:var(--warnH);background:#0b0909;color:#fff;z-index:50;display:flex;align-items:center;justify-content:center;gap:.6em;
+  font-family:"WSansTC",sans-serif;font-weight:700;line-height:1;letter-spacing:.04em;user-select:none;font-size:min(calc(var(--warnH) * .56),6.3vw)}
+.warn span{white-space:nowrap}
+</style>
+<footer class="warn" role="note" aria-label="警語"><span>禁止酒駕</span><span>飲酒過量 有礙健康</span></footer>
+
+<style>
+.pinbox{width:min(400px,100%);padding:36px}
+.pinbox h3{margin:0 0 16px;font-family:var(--head);font-weight:600;font-size:22px}
+.inp{width:100%;min-height:52px;border:1px solid var(--line2);border-radius:0;padding:0 14px;font-size:18px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.primary{min-height:48px;padding:0 22px;border-radius:0;border:1px solid var(--wine);background:var(--wine);color:#fbf4ea;font-weight:500}
+.sec{min-height:48px;padding:0 22px;border-radius:0;border:1px solid var(--line2);background:none}
+.danger{min-height:48px;padding:0 22px;border-radius:0;border:1px solid #b3261e;background:none;color:#b3261e}
+.err{color:#b3261e;font-size:15px}
+.ok{color:#2f6b35;font-size:15px}
+</style>
+<div class="ov" id="pin" hidden><div class="dlg pinbox"><h3>後台登入</h3><input class="inp" id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="輸入密碼"><div class="row"><button class="primary" id="pinGo">進入</button><button class="sec" data-close>取消</button><span class="err" id="pinErr"></span></div></div></div>
+
+<style>
+.admin{position:fixed;inset:0;bottom:0;background:var(--bg);overflow:auto;z-index:30}
+.abar{position:sticky;top:0;background:var(--panel2);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:14px;padding:14px max(3vw,16px);z-index:2}
+.abar h2{margin:0;font-family:var(--head);font-weight:600;font-size:24px;flex:1}
+.abar .note{font-size:14px;color:var(--mut)}
+.awrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding:18px max(3vw,16px) 60px}
+.ac{background:var(--panel);border:1px solid var(--line);padding:20px}
+.ac.wide{grid-column:1/-1}
+.ac h3{margin:0 0 12px;font-family:var(--head);font-weight:600;font-size:19px}
+.hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:0 18px;border-radius:0;border:1px solid var(--line2);background:none}
+.seg button.on{border-color:var(--wine);background:var(--wine);color:#fbf4ea}
+.tg{display:flex;align-items:center;gap:10px;min-height:48px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--wine)}
+textarea{width:100%;border:1px solid var(--line2);border-radius:0;padding:10px;background:var(--bg);font-size:15px}
+.scroll{overflow-x:auto;margin-top:12px}
+.at{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+.at th{text-align:left;font-weight:600;color:var(--mut);padding:8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.at td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.at td:first-child{min-width:190px}
+.at td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.at td.cur,.at th.cur{background:rgba(156,119,64,.1)}
+.at .nm2{font-weight:600}.at .erp{font-size:13px;color:var(--mut)}
+.at .ck{font-size:13px;color:#9a5a00;min-width:140px;max-width:220px}
+.at input[type=text]{width:100%;min-width:110px;min-height:40px;border:1px solid var(--line2);border-radius:0;padding:0 8px;background:var(--bg)}
+.at input[type=text]:disabled{opacity:.35}
+.at tr.off td{opacity:.45}
+select.inp,.ac input.inp{width:auto;min-width:160px}
+</style>
+<div class="admin" id="admin" hidden>
+  <div class="abar"><h2>後台設定</h2><span class="note">設定只存在這台平板，變更立即生效</span><button class="primary" id="aBack">返回前台</button></div>
+  <div class="awrap">
+    <section class="ac"><h3>顯示庫別</h3><div class="seg" id="aStore"></div><p class="hint">前台只顯示此庫別有庫存的酒款。</p></section>
+    <section class="ac"><h3>顯示範圍</h3><div class="seg" id="aScope"></div></section>
+    <section class="ac"><h3>前台選項</h3><label class="tg"><input type="checkbox" id="aPrice"> 顯示價格</label></section>
+    <section class="ac wide"><h3>更新庫存</h3>
+      <p class="hint">平常由對話更新「有貨清單」，三台平板自動同步。臨時需要調整時，可在 Excel 選取「品牌名稱、品名、定價、HA、HC、HD」整個範圍（含標題列）複製，貼到下方匯入；只影響這台平板，下次有貨清單更新後即恢復同步。</p>
+      <textarea id="aPaste" rows="5" placeholder="在這裡貼上"></textarea>
+      <div class="row"><button class="primary" id="aImport">匯入庫存</button><span id="aStockMsg"></span></div>
+    </section>
+    <section class="ac wide"><h3>品項設定</h3>
+      <div class="row"><input class="inp" id="aSearch" type="search" placeholder="搜尋品名、酒莊">
+        <select class="inp" id="aView"><option value="all">全部品項</option><option value="in">此庫別有庫存</option><option value="out">此庫別無庫存</option><option value="rec">推薦</option><option value="promo">活動</option><option value="hidden">已隱藏</option><option value="check">有待確認事項</option></select>
+        <span class="hint" id="aSum"></span></div>
+      <div class="scroll"><table class="at"><thead><tr><th>酒款</th><th>定價</th><th data-s="HA">HA</th><th data-s="HC">HC</th><th data-s="HD">HD</th><th>推薦</th><th>活動</th><th>活動說明（可用 | 分隔中英日）</th><th>隱藏</th><th>待確認</th></tr></thead><tbody id="aRows"></tbody></table></div>
+    </section>
+    <section class="ac"><h3>管理密碼</h3><div class="row"><input class="inp" id="aPin" type="password" inputmode="numeric" placeholder="新密碼"><button class="sec" id="aPinBtn">變更</button></div><p class="hint" id="aPinMsg"></p></section>
+    <section class="ac"><h3>重設</h3><button class="danger" id="aClear">清除本機所有設定</button><p class="hint">推薦、活動、隱藏、匯入的庫存與密碼都會清除。</p></section>
+  </div>
+</div>
+
+<script src="data/wines.js"></script>
+<script src="data/stock.js"></script>
+<script>
+{
+const D = window.WINE_DATA;
+const STORES = ["HA", "HC", "HD"];
+const SCOPES = [["all", "全部有庫存"], ["rec", "只顯示推薦"], ["promo", "只顯示活動"], ["both", "推薦＋活動"]];
+const TYPE_ORDER = ["red", "white", "ice"];
+const BCOL = { red: ["#6e1a2b", "#3b0c16", "#2a1a14"], white: ["#d9c98f", "#9c8a4e", "#3a3022"], ice: ["#d9a345", "#9a6a1c", "#3a2a16"] };
+const KEY = "wineTablet.v1";
+const DEF = { store: "HA", scope: "all", showPrice: true, pin: "0000", flags: {}, stock: null, stockAt: "", stockN: 0 };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+const num = n => Number(n).toLocaleString("en-US");
+const LANGS = ["zh", "en", "ja"];
+let L = 0;
+const tr = a => Array.isArray(a) ? (a[L] || a[0] || "") : (a || "");
+const UI = {
+  src: ["資料來源", "Source", "出典"],
+  srcGen: ["產區與品種一般資料", "General regional and varietal information", "産地・品種の一般情報"],
+  title: ["葡萄酒精選", "Wine Selection", "ワインセレクション"], unit: ["款酒", "wines", "本"],
+  country: ["國家", "Country", "国"], type: ["類型", "Type", "タイプ"], grape: ["葡萄品種", "Grape", "ブドウ品種"],
+  reset: ["清除篩選", "Clear filters", "条件をクリア"], empty: ["目前沒有符合條件的酒款", "No wines match your selection", "条件に合うワインはありません"],
+  fab: ["▲ 回到篩選", "▲ Back to filters", "▲ 絞り込みへ"], close: ["關閉", "Close", "閉じる"],
+  region: ["產地", "Region", "産地"], grapes: ["品種", "Grapes", "品種"], vol: ["容量", "Volume", "容量"], price: ["價格", "Price", "価格"],
+  rec: ["推薦", "Recommended", "おすすめ"], promo: ["活動", "Promotion", "キャンペーン"], promoOn: ["活動中", "On promotion", "キャンペーン中"]
+};
+const t = k => tr(UI[k]);
+const pend = w => (w.check && w.check !== "【酒標已核對】") ? w.check : "";
+const wn = w => Array.isArray(w.name) ? tr(w.name) : w.name;
+const wn0 = w => Array.isArray(w.name) ? w.name[0] : w.name;
+function promoTxt(s) { const p = String(s || "").split("|").map(x => x.trim()); return (p[L] || p[0]) || t("promoOn"); }
+function setLang(l) {
+  L = Math.max(0, LANGS.indexOf(l));
+  document.documentElement.lang = L === 0 ? "zh-Hant" : LANGS[L];
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANGS[L]));
+  render();
+  if (!$("#detail").hidden && openId) openDetail(openId);
+}
+let openId = null;
+
+let S = load();
+function load() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} s = Object.assign({}, DEF, s || {}); s.flags = s.flags || {}; return s; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const F = id => S.flags[id] || {};
+function setF(id, k, v) { S.flags[id] = Object.assign({}, S.flags[id], { [k]: v }); save(); }
+
+const byErp = new Map(D.wines.map(w => [norm(w.erp), w]));
+const byId = new Map(D.wines.map(w => [w.id, w]));
+
+function parseStock(text) {
+  let nameCol = 1; const idx = { HA: 3, HC: 4, HD: 5 }; const stock = {}; const unknown = []; let n = 0;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const c = line.split("\t");
+    const h = c.findIndex(x => x.trim() === "品名");
+    if (h >= 0) { nameCol = h; STORES.forEach(k => { const j = c.findIndex(x => x.trim().toUpperCase() === k); if (j >= 0) idx[k] = j; }); continue; }
+    const raw = (c[nameCol] || "").trim(); if (!raw) continue;
+    const q = {}; STORES.forEach(k => { q[k] = parseInt(String(c[idx[k]] || "").replace(/,/g, ""), 10) || 0; });
+    const w = byErp.get(norm(raw));
+    if (w) { stock[w.id] = q; n++; } else unknown.push(raw);
+  }
+  return { stock, n, unknown };
+}
+let availMap = null;
+const availTs = () => window.STOCK_AVAIL ? Date.parse(window.STOCK_AVAIL.updated + "T00:00:00+08:00") || 0 : 0;
+const useLocal = () => S.stock && (!window.STOCK_AVAIL || (S.stockTs || 0) > availTs());
+function stockMap() {
+  if (useLocal()) return S.stock;
+  if (window.STOCK_AVAIL) {
+    if (!availMap) { availMap = {}; STORES.forEach(k => (window.STOCK_AVAIL[k] || []).forEach(id => { (availMap[id] = availMap[id] || {})[k] = 1; })); }
+    return availMap;
+  }
+  return null;
+}
+const qty = (w, k) => { const st = stockMap(); return st ? ((st[w.id] || {})[k] || 0) : null; };
+
+/* ---------- 前台 ---------- */
+const sel = { country: new Set(), type: new Set(), grape: new Set() };
+const vals = (w, g) => g === "country" ? (w.country ? [w.country] : []) : g === "type" ? [w.type] : w.grapes;
+const label = (g, v) => tr(g === "country" ? D.countries[v] : g === "type" ? D.types[v] : D.grapes[v]);
+function match(w, except) {
+  for (const g in sel) { if (g === except || !sel[g].size) continue; if (!vals(w, g).some(v => sel[g].has(v))) return false; }
+  return true;
+}
+function base() {
+  const st = stockMap();
+  return D.wines.filter(w => {
+    const f = F(w.id);
+    if (f.hidden) return false;
+    if (st && !(qty(w, S.store) > 0)) return false;
+    if (S.scope === "rec" && !f.rec) return false;
+    if (S.scope === "promo" && !f.promo) return false;
+    if (S.scope === "both" && !(f.rec || f.promo)) return false;
+    return true;
+  }).sort((a, b) => {
+    const fa = F(a.id), fb = F(b.id);
+    return (!!fb.promo - !!fa.promo) || (!!fb.rec - !!fa.rec) || (TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type))
+      || (a.producer || wn0(a)).localeCompare(b.producer || wn0(b)) || wn0(a).localeCompare(wn0(b)) || String(a.vintage).localeCompare(String(b.vintage));
+  });
+}
+let bid = 0;
+function pic(w) { return w.img ? `<img src="${w.img}"${w.wide?' class="wide"':''} alt="" loading="lazy" decoding="async" onerror="this.replaceWith(document.createRange().createContextualFragment(bottle('${w.type}')))">` : bottle(w.type); }
+function bottle(type) {
+  const [c, d, cap] = BCOL[type] || BCOL.red; const g = "g" + (bid++);
+  return `<svg viewBox="0 0 40 140" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${d}"/><stop offset=".38" stop-color="${c}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
+  <path d="M16.5 2h7v30c0 9 11.5 12 11.5 26v76a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V58c0-14 11.5-17 11.5-26z" fill="url(#${g})"/>
+  <rect x="16" y="1" width="8" height="15" rx="1" fill="${cap}"/><rect x="9.5" y="74" width="21" height="30" fill="#efe6d6" opacity=".92"/><rect x="12" y="80" width="16" height="1.2" fill="#7a6a55"/><rect x="13.5" y="84" width="13" height=".8" fill="#9a8a75"/>
+  <path d="M10 62v66" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+const where = w => [tr(D.countries[w.country]), tr(w.region)].filter(Boolean).join(L === 1 ? " · " : "・");
+const grapeText = w => w.grapes.length ? w.grapes.map(g => tr(D.grapes[g])).join(L === 1 ? ", " : "、") : "";
+function badges(w) {
+  const f = F(w.id); let h = "";
+  if (f.promo) h += `<span class="b pro">${esc(promoTxt(f.promoText))}</span>`;
+  if (f.rec) h += `<span class="b rec">${t("rec")}</span>`;
+  return h ? `<span class="bdg">${h}</span>` : "";
+}
+function render() {
+  const b = base();
+  for (const g in sel) {
+    const all = new Map();
+    b.forEach(w => vals(w, g).forEach(v => all.set(v, (all.get(v) || 0) + 1)));
+    for (const v of [...sel[g]]) if (!all.has(v)) sel[g].delete(v);
+    const order = [...all.keys()].sort(g === "type" ? (x, y) => TYPE_ORDER.indexOf(x) - TYPE_ORDER.indexOf(y) : (x, y) => all.get(y) - all.get(x));
+    const box = document.querySelector(`.chips[data-group="${g}"]`);
+    box.innerHTML = order.map(v => {
+      const n = b.filter(w => match(w, g) && vals(w, g).includes(v)).length;
+      const on = sel[g].has(v);
+      return `<button class="chip${on ? " on" : ""}" data-g="${g}" data-v="${esc(v)}"${!n && !on ? " disabled" : ""}>${esc(label(g, v))}<i>${n}</i></button>`;
+    }).join("");
+    document.querySelector(`[data-row="${g}"]`).hidden = order.length < 2;
+  }
+  const vis = b.filter(w => match(w, null));
+  $("#count").textContent = vis.length;
+  $("#resetBtn").disabled = !Object.values(sel).some(s => s.size);
+  bid = 0;
+  $("#grid").innerHTML = vis.map(w => `<button class="card" data-id="${w.id}"><span class="btl">${pic(w)}</span><span class="info">${badges(w)}
+    ${w.producer ? `<span class="prod">${esc(w.producer)}</span>` : ""}<span class="nm">${esc(wn(w))}</span>
+    <span class="meta">${w.vintage ? `<span class="v">${esc(w.vintage)}</span>` : ""}${esc(where(w))}</span>
+    ${grapeText(w) ? `<span class="meta">${esc(grapeText(w))}</span>` : ""}
+    ${S.showPrice ? `<span class="pr"><small>NT$</small>${num(w.price)}</span>` : ""}</span></button>`).join("");
+  $("#grid").hidden = !vis.length;
+  $("#empty").hidden = vis.length > 0;
+}
+function resetFilters() { for (const g in sel) sel[g].clear(); render(); }
+function openDetail(id) {
+  const w = byId.get(id); if (!w) return; const f = F(id);
+  openId = id;
+  const rows = [[t("region"), where(w)], [t("grapes"), grapeText(w)], [t("type"), tr(D.types[w.type])], [t("vol"), w.vol], [t("price"), S.showPrice ? "NT$ " + num(w.price) : ""]].filter(r => r[1]);
+  $("#dBody").innerHTML = `<div class="dg"><div class="btl">${pic(w)}</div><div>${badges(w)}
+    ${w.producer ? `<div class="prod">${esc(w.producer)}</div>` : ""}<h2>${esc(wn(w))}</h2>${w.vintage ? `<div class="vin">${esc(w.vintage)}</div>` : ""}
+    <dl class="spec">${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    ${tr(w.desc) ? `<div class="desc">${esc(tr(w.desc))}</div>` : ""}
+    ${tr(w.desc) ? `<p class="src">${t("src")}${L === 1 ? ": " : "："}${esc(w.src ? tr(w.src) : t("srcGen"))}</p>` : ""}
+    ${f.promo ? `<div class="promo"><b>${t("promo")}</b>${esc(promoTxt(f.promoText))}</div>` : ""}</div></div>`;
+  $("#detail").hidden = false;
+  $("#detail .dlg").scrollTop = 0;
+}
+
+/* ---------- 後台 ---------- */
+let lp;
+function openPin() { $("#pinIn").value = ""; $("#pinErr").textContent = ""; $("#pin").hidden = false; setTimeout(() => $("#pinIn").focus(), 50); }
+function tryPin() { if ($("#pinIn").value === String(S.pin)) { $("#pin").hidden = true; openAdmin(); } else $("#pinErr").textContent = "密碼不正確"; }
+function openAdmin() { $("#detail").hidden = true; setLang("zh"); $("#admin").hidden = false; document.body.classList.add("adm"); renderAdmin(); }
+function closeAdmin() { $("#admin").hidden = true; document.body.classList.remove("adm"); if (location.hash === "#admin") history.replaceState(null, "", location.pathname + location.search); render(); scrollTo(0, 0); }
+function stockMsg() {
+  if (useLocal()) return `<span class="ok">目前使用本機匯入：${esc(S.stockAt)}，對到 ${S.stockN} 款（比有貨清單新）</span>`;
+  if (window.STOCK_AVAIL) return `<span class="ok">目前使用有貨清單：更新日 ${esc(window.STOCK_AVAIL.updated)}</span>${S.stock ? `<span class="hint">（本機匯入資料較舊，未使用）</span>` : ""}`;
+  return `<span class="err">尚未有庫存資料，前台會顯示全部品項</span>`;
+}
+function renderAdmin() {
+  $("#aStore").innerHTML = STORES.map(k => `<button data-store="${k}" class="${S.store === k ? "on" : ""}">${k}</button>`).join("");
+  $("#aScope").innerHTML = SCOPES.map(([k, t]) => `<button data-scope="${k}" class="${S.scope === k ? "on" : ""}">${t}</button>`).join("");
+  $("#aPrice").checked = !!S.showPrice;
+  $("#aStockMsg").innerHTML = stockMsg();
+  document.querySelectorAll(".at th[data-s]").forEach(th => th.classList.toggle("cur", th.dataset.s === S.store));
+  renderRows();
+}
+function renderRows() {
+  const q = norm($("#aSearch").value), v = $("#aView").value;
+  const list = D.wines.filter(w => {
+    const f = F(w.id), n = qty(w, S.store);
+    if (q && !norm(w.erp + " " + w.producer + " " + wn0(w)).includes(q)) return false;
+    return v === "all" || (v === "in" && n !== 0) || (v === "out" && n === 0) || (v === "rec" && f.rec) || (v === "promo" && f.promo) || (v === "hidden" && f.hidden) || (v === "check" && pend(w));
+  });
+  $("#aRows").innerHTML = list.map(w => {
+    const f = F(w.id);
+    const cells = STORES.map(k => { const n = qty(w, k); return `<td class="n${k === S.store ? " cur" : ""}">${n === null ? "–" : useLocal() ? n : (n ? "●" : "–")}</td>`; }).join("");
+    return `<tr class="${f.hidden ? "off" : ""}" data-id="${w.id}"><td><div class="nm2">${esc([w.producer, wn0(w), w.vintage].filter(Boolean).join(" "))}</div><div class="erp">${esc(w.erp)}</div></td>
+      <td class="n">${num(w.price)}</td>${cells}
+      <td><input type="checkbox" data-k="rec"${f.rec ? " checked" : ""} aria-label="推薦"></td>
+      <td><input type="checkbox" data-k="promo"${f.promo ? " checked" : ""} aria-label="活動"></td>
+      <td><input type="text" data-k="promoText" value="${esc(f.promoText || "")}" placeholder="中文 | English | 日本語" ${f.promo ? "" : "disabled"}></td>
+      <td><input type="checkbox" data-k="hidden"${f.hidden ? " checked" : ""} aria-label="隱藏"></td>
+      <td class="ck">${esc(pend(w))}</td></tr>`;
+  }).join("");
+  const fl = w => F(w.id);
+  $("#aSum").textContent = `列出 ${list.length} 款｜推薦 ${D.wines.filter(w => fl(w).rec).length}・活動 ${D.wines.filter(w => fl(w).promo).length}・隱藏 ${D.wines.filter(w => fl(w).hidden).length}｜前台目前顯示 ${base().length} 款`;
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip) { const s = sel[chip.dataset.g]; s.has(chip.dataset.v) ? s.delete(chip.dataset.v) : s.add(chip.dataset.v); render(); return; }
+  const lb = e.target.closest("[data-lang]"); if (lb) { setLang(lb.dataset.lang); return; }
+  const card = e.target.closest(".card"); if (card) { openDetail(card.dataset.id); return; }
+  if (e.target.closest("[data-close]") || e.target.classList.contains("ov")) { $("#detail").hidden = true; $("#pin").hidden = true; return; }
+  const st = e.target.closest("[data-store]"); if (st) { S.store = st.dataset.store; save(); renderAdmin(); return; }
+  const sc = e.target.closest("[data-scope]"); if (sc) { S.scope = sc.dataset.scope; save(); renderAdmin(); return; }
+});
+$("#resetBtn").addEventListener("click", resetFilters);
+$("#emptyReset").addEventListener("click", resetFilters);
+$("#fab").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+const bm = $("#brandmark");
+bm.addEventListener("pointerdown", () => { clearTimeout(lp); lp = setTimeout(openPin, 1500); });
+["pointerup", "pointerleave", "pointercancel"].forEach(t => bm.addEventListener(t, () => clearTimeout(lp)));
+bm.addEventListener("contextmenu", e => e.preventDefault());
+$("#pinGo").addEventListener("click", tryPin);
+$("#pinIn").addEventListener("keydown", e => { if (e.key === "Enter") tryPin(); });
+$("#aBack").addEventListener("click", closeAdmin);
+$("#aPrice").addEventListener("change", e => { S.showPrice = e.target.checked; save(); });
+$("#aSearch").addEventListener("input", renderRows);
+$("#aView").addEventListener("change", renderRows);
+$("#aRows").addEventListener("change", e => {
+  const k = e.target.dataset.k, id = e.target.closest("tr").dataset.id; if (!k) return;
+  setF(id, k, e.target.type === "checkbox" ? e.target.checked : e.target.value);
+  if (k !== "promoText") renderRows();
+});
+$("#aImport").addEventListener("click", () => {
+  const r = parseStock($("#aPaste").value);
+  if (!r.n) { $("#aStockMsg").innerHTML = `<span class="err">沒有對到任何品項。請從 Excel 直接複製，並包含「品名」欄。</span>`; return; }
+  const d = new Date(), p = x => String(x).padStart(2, "0");
+  S.stock = r.stock; S.stockN = r.n; S.stockTs = Date.now(); S.stockAt = `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; save();
+  $("#aPaste").value = ""; renderAdmin();
+  if (r.unknown.length) $("#aStockMsg").innerHTML += `<br><span class="err">以下 ${r.unknown.length} 個品名在資料檔中找不到，未匯入：${esc(r.unknown.join("、"))}</span>`;
+});
+$("#aPinBtn").addEventListener("click", () => {
+  const v = $("#aPin").value.trim();
+  if (v.length < 4) { $("#aPinMsg").innerHTML = `<span class="err">請至少輸入 4 碼</span>`; return; }
+  S.pin = v; save(); $("#aPin").value = ""; $("#aPinMsg").innerHTML = `<span class="ok">密碼已變更</span>`;
+});
+let clr = 0;
+$("#aClear").addEventListener("click", e => {
+  if (Date.now() - clr < 4000) { try { localStorage.removeItem(KEY); } catch (x) {} S = load(); demo = null; e.target.textContent = "清除本機所有設定"; clr = 0; renderAdmin(); return; }
+  clr = Date.now(); e.target.textContent = "再按一次確認清除";
+  setTimeout(() => { if (clr && Date.now() - clr >= 4000) e.target.textContent = "清除本機所有設定"; }, 4100);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#detail").hidden = true; $("#pin").hidden = true; } });
+
+/* 閒置 2 分鐘自動回到初始畫面 */
+let last = Date.now();
+["pointerdown", "scroll", "keydown"].forEach(t => addEventListener(t, () => { last = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (!$("#admin").hidden || !$("#pin").hidden || Date.now() - last < 120000) return;
+  if (!$("#detail").hidden || scrollY > 0 || L !== 0 || Object.values(sel).some(s => s.size)) { $("#detail").hidden = true; for (const g in sel) sel[g].clear(); setLang("zh"); scrollTo(0, 0); }
+}, 10000);
+addEventListener("scroll", () => { $("#fab").hidden = scrollY < $("#grid").offsetTop + 200; }, { passive: true });
+function hashCheck() { if (location.hash === "#admin" && $("#admin").hidden) openPin(); }
+addEventListener("hashchange", hashCheck);
+
+setLang("zh"); hashCheck();
+}
+</script>
+</body>
+</html>
