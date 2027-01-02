@@ -79,11 +79,37 @@ body.adm .warn{display:none}
 .ghost:not(:disabled){color:var(--wine);border-color:var(--wine)}
 .ghost:disabled{opacity:.35}
 @media(max-width:600px){.frow{grid-template-columns:1fr;gap:6px}.flabel{padding-top:0}}
+.prange{margin-top:14px;max-width:640px;padding:16px 18px 10px;border:1px solid var(--line2);background:var(--panel)}
+.pvals{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pv{display:flex;align-items:center;gap:8px}
+.pv span{min-width:100px;text-align:center;font-family:var(--latin);font-weight:500;font-size:21px;font-variant-numeric:lining-nums tabular-nums}
+.pm{width:48px;height:48px;border:1px solid var(--line2);background:transparent;font-size:22px;line-height:1;color:var(--wine)}
+.pm:active{background:var(--panel2)}
+.pdash{color:var(--mut)}
+.dual{position:relative;height:48px;margin:6px 10px 0}
+.dual .trk{position:absolute;left:0;right:0;top:22px;height:3px;background:var(--line2)}
+.dual .fill{position:absolute;top:0;bottom:0;background:var(--wine)}
+.dual input{position:absolute;left:-14px;width:calc(100% + 28px);top:0;height:48px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none;height:48px}
+.dual input::-moz-range-track{background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:30px;height:30px;margin-top:9px;border-radius:50%;background:var(--panel);border:2px solid var(--wine);box-shadow:0 2px 6px rgba(60,30,25,.2);cursor:pointer}
+.dual input::-moz-range-thumb{pointer-events:auto;width:26px;height:26px;border-radius:50%;background:var(--panel);border:2px solid var(--wine);cursor:pointer}
 </style>
 <section class="filters" id="filters">
   <div class="frow" data-row="country"><div class="flabel" data-t="country">國家</div><div class="chips" data-group="country"></div></div>
   <div class="frow" data-row="type"><div class="flabel" data-t="type">類型</div><div class="chips" data-group="type"></div></div>
   <div class="frow" data-row="grape"><div class="flabel" data-t="grape">葡萄品種</div><div class="chips" data-group="grape"></div></div>
+  <div class="frow" data-row="price"><div class="flabel" data-t="price">價格</div><div>
+    <div class="chips" id="priceChips"></div>
+    <div class="prange" id="prange" hidden>
+      <div class="pvals">
+        <div class="pv"><button class="pm" data-pm="lo" data-d="-1" aria-label="-100">−</button><span id="pLo"></span><button class="pm" data-pm="lo" data-d="1" aria-label="+100">＋</button></div>
+        <span class="pdash">～</span>
+        <div class="pv"><button class="pm" data-pm="hi" data-d="-1" aria-label="-100">−</button><span id="pHi"></span><button class="pm" data-pm="hi" data-d="1" aria-label="+100">＋</button></div>
+      </div>
+      <div class="dual"><div class="trk"><div class="fill" id="pFill"></div></div><input type="range" id="rLo" min="0" max="1000" step="1" aria-label="min"><input type="range" id="rHi" min="0" max="1000" step="1" aria-label="max"></div>
+    </div>
+  </div></div>
   <div class="fact"><button class="ghost" id="resetBtn" data-t="reset">清除篩選</button></div>
 </section>
 
@@ -231,6 +257,7 @@ const LANGS = ["zh", "en", "ja"];
 let L = 0;
 const tr = a => Array.isArray(a) ? (a[L] || a[0] || "") : (a || "");
 const UI = {
+  pCustom: ["自訂範圍", "Custom range", "範囲を指定"],
   src: ["資料來源", "Source", "出典"],
   srcGen: ["產區與品種一般資料", "General regional and varietal information", "産地・品種の一般情報"],
   title: ["葡萄酒精選", "Wine Selection", "ワインセレクション"], unit: ["款酒", "wines", "本"],
@@ -295,7 +322,25 @@ const qty = (w, k) => { const st = stockMap(); return st ? ((st[w.id] || {})[k] 
 const sel = { country: new Set(), type: new Set(), grape: new Set() };
 const vals = (w, g) => g === "country" ? (w.country ? [w.country] : []) : g === "type" ? [w.type] : w.grapes;
 const label = (g, v) => tr(g === "country" ? D.countries[v] : g === "type" ? D.types[v] : D.grapes[v]);
+const PB = D.priceBands || [[null, 1000], [1000, 2000], [2000, 3000], [3000, 5000], [5000, null]];
+const P_MIN = Math.floor(Math.min(...D.wines.map(w => w.price)) / 100) * 100;
+const P_MAX = Math.ceil(Math.max(...D.wines.map(w => w.price)) / 100) * 100;
+const price = { band: null, custom: false, lo: P_MIN, hi: P_MAX };
+const inBand = (w, i) => { const [a, b] = PB[i]; return (a == null || w.price > a) && (b == null || w.price <= b); };
+const priceOn = () => S.showPrice && (price.band != null || price.custom);
+function priceOk(w) {
+  if (!priceOn()) return true;
+  return price.custom ? w.price >= price.lo && w.price <= price.hi : inBand(w, price.band);
+}
+const nt = n => "NT$" + num(n);
+function bandLabel([a, b]) {
+  if (a == null) return [`${nt(b)} 以下`, `Under ${nt(b)}`, `${nt(b)}以下`][L];
+  if (b == null) return [`${nt(a)} 以上`, `${nt(a)} and up`, `${nt(a)}以上`][L];
+  return `${nt(a)}–${num(b)}`;
+}
+function clearPrice() { price.band = null; price.custom = false; price.lo = P_MIN; price.hi = P_MAX; }
 function match(w, except) {
+  if (except !== "price" && !priceOk(w)) return false;
   for (const g in sel) { if (g === except || !sel[g].size) continue; if (!vals(w, g).some(v => sel[g].has(v))) return false; }
   return true;
 }
@@ -347,9 +392,18 @@ function render() {
     }).join("");
     document.querySelector(`[data-row="${g}"]`).hidden = order.length < 2;
   }
+  $("[data-row=\"price\"]").hidden = !S.showPrice;
+  if (S.showPrice) {
+    const pool = b.filter(w => match(w, "price"));
+    $("#priceChips").innerHTML = PB.map((bd, i) => {
+      const n = pool.filter(w => inBand(w, i)).length, on = price.band === i && !price.custom;
+      return `<button class="chip pchip${on ? " on" : ""}" data-pb="${i}"${!n && !on ? " disabled" : ""}>${esc(bandLabel(bd))}<i>${n}</i></button>`;
+    }).join("") + `<button class="chip pchip${price.custom ? " on" : ""}" data-pb="custom">${t("pCustom")}${price.custom ? `<i>${pool.filter(priceOk).length}</i>` : ""}</button>`;
+    syncRange();
+  }
   const vis = b.filter(w => match(w, null));
   $("#count").textContent = vis.length;
-  $("#resetBtn").disabled = !Object.values(sel).some(s => s.size);
+  $("#resetBtn").disabled = !Object.values(sel).some(s => s.size) && !priceOn();
   bid = 0;
   $("#grid").innerHTML = vis.map(w => `<button class="card" data-id="${w.id}"><span class="btl">${pic(w)}</span><span class="info">${badges(w)}
     ${w.producer ? `<span class="prod">${esc(w.producer)}</span>` : ""}<span class="nm">${esc(wn(w))}</span>
@@ -359,7 +413,25 @@ function render() {
   $("#grid").hidden = !vis.length;
   $("#empty").hidden = vis.length > 0;
 }
-function resetFilters() { for (const g in sel) sel[g].clear(); render(); }
+function resetFilters() { for (const g in sel) sel[g].clear(); clearPrice(); render(); }
+function syncRange() {
+  const box = $("#prange"); box.hidden = !priceOn(); if (box.hidden) return;
+  const lo = $("#rLo"), hi = $("#rHi");
+  lo.value = toPos(price.lo); hi.value = toPos(price.hi);
+  $("#pLo").textContent = nt(price.lo); $("#pHi").textContent = nt(price.hi);
+  const pc = v => toPos(v) / 10;
+  $("#pFill").style.left = pc(price.lo) + "%"; $("#pFill").style.right = (100 - pc(price.hi)) + "%";
+}
+/* 滑桿刻度：低價區較寬（平方比例），數值一律以 100 元為單位 */
+const toPos = v => Math.round(Math.sqrt((v - P_MIN) / (P_MAX - P_MIN)) * 1000);
+const toPrice = pos => Math.round((P_MIN + (P_MAX - P_MIN) * (pos / 1000) ** 2) / 100) * 100;
+let rq = 0;
+function setRange(lo, hi) {
+  lo = Math.max(P_MIN, Math.min(lo, P_MAX - 100)); hi = Math.min(P_MAX, Math.max(hi, P_MIN + 100));
+  if (hi - lo < 100) return;
+  price.lo = lo; price.hi = hi; price.custom = true; price.band = null;
+  syncRange(); cancelAnimationFrame(rq); rq = requestAnimationFrame(render);
+}
 function openDetail(id) {
   const w = byId.get(id); if (!w) return; const f = F(id);
   openId = id;
@@ -417,6 +489,15 @@ function renderRows() {
 
 /* ---------- 事件 ---------- */
 document.addEventListener("click", e => {
+  const pc = e.target.closest(".pchip");
+  if (pc) {
+    const v = pc.dataset.pb;
+    if (v === "custom") { price.custom ? clearPrice() : (price.custom = true, price.band = null, price.lo = P_MIN, price.hi = P_MAX); }
+    else { const i = +v; if (price.band === i && !price.custom) clearPrice(); else { price.band = i; price.custom = false; price.lo = PB[i][0] ?? P_MIN; price.hi = PB[i][1] ?? P_MAX; } }
+    render(); return;
+  }
+  const pm = e.target.closest(".pm");
+  if (pm) { const d = +pm.dataset.d * 100; pm.dataset.pm === "lo" ? setRange(price.lo + d, price.hi) : setRange(price.lo, price.hi + d); return; }
   const chip = e.target.closest(".chip");
   if (chip) { const s = sel[chip.dataset.g]; s.has(chip.dataset.v) ? s.delete(chip.dataset.v) : s.add(chip.dataset.v); render(); return; }
   const lb = e.target.closest("[data-lang]"); if (lb) { setLang(lb.dataset.lang); return; }
@@ -426,6 +507,8 @@ document.addEventListener("click", e => {
   const sc = e.target.closest("[data-scope]"); if (sc) { S.scope = sc.dataset.scope; save(); renderAdmin(); return; }
 });
 $("#resetBtn").addEventListener("click", resetFilters);
+$("#rLo").addEventListener("input", e => { const v = toPrice(+e.target.value); if (v >= price.hi) { e.target.value = toPos(price.hi - 100); return; } setRange(v, price.hi); });
+$("#rHi").addEventListener("input", e => { const v = toPrice(+e.target.value); if (v <= price.lo) { e.target.value = toPos(price.lo + 100); return; } setRange(price.lo, v); });
 $("#emptyReset").addEventListener("click", resetFilters);
 $("#fab").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 const bm = $("#brandmark");
@@ -469,7 +552,7 @@ let last = Date.now();
 ["pointerdown", "scroll", "keydown"].forEach(t => addEventListener(t, () => { last = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (!$("#admin").hidden || !$("#pin").hidden || Date.now() - last < 120000) return;
-  if (!$("#detail").hidden || scrollY > 0 || L !== 0 || Object.values(sel).some(s => s.size)) { $("#detail").hidden = true; for (const g in sel) sel[g].clear(); setLang("zh"); scrollTo(0, 0); }
+  if (!$("#detail").hidden || scrollY > 0 || L !== 0 || Object.values(sel).some(s => s.size) || priceOn()) { $("#detail").hidden = true; for (const g in sel) sel[g].clear(); clearPrice(); setLang("zh"); scrollTo(0, 0); }
 }, 10000);
 addEventListener("scroll", () => { $("#fab").hidden = scrollY < $("#grid").offsetTop + 200; }, { passive: true });
 function hashCheck() { if (location.hash === "#admin" && $("#admin").hidden) openPin(); }
